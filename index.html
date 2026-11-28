@@ -17,6 +17,8 @@ main{padding:14px 20px 60px;max-width:1100px;margin:0 auto}
 .row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:8px}
 .name{font-family:ui-monospace,Menlo,monospace;font-size:14px;flex:1;word-break:break-all}
 .cat{font-size:12px;color:var(--acc);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.thumbs{display:flex;gap:5px;flex:0 0 auto}
+.thumbs img{width:74px;height:74px;object-fit:contain;background:#eef1f5;border:1px solid var(--line);border-radius:8px}
 button{font:inherit;font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
 button:hover{color:var(--acc);border-color:var(--acc)}
 a{color:var(--acc);font-size:12px;text-decoration:none}
@@ -80,7 +82,10 @@ function more(){
   for(let i=shown;i<end;i++){
     const r=filtered[i];
     const row=document.createElement('div'); row.className='row';
-    row.innerHTML='<span class="cat">'+r[2]+'</span><span class="name">'+hl(r[0],terms)+'</span>'+
+    const th='<div class="thumbs">'+
+      '<img loading="lazy" decoding="async" src="img/'+r[0]+'_a.webp" alt="'+r[0]+' 視角 A" onerror="this.style.visibility=\'hidden\'">'+
+      '<img loading="lazy" decoding="async" src="img/'+r[0]+'_b.webp" alt="'+r[0]+' 視角 B" onerror="this.style.visibility=\'hidden\'"></div>';
+    row.innerHTML=th+'<span class="cat">'+r[2]+'</span><span class="name">'+hl(r[0],terms)+'</span>'+
       '<button data-n="'+r[0]+'">複製名稱</button>'+
       '<a target="_blank" rel="noopener" href="https://huggingface.co/datasets/nvidia/simready-assets/tree/main/'+r[0]+'">HF 頁</a>';
     frag.appendChild(row);
