@@ -55,12 +55,21 @@ function render(){
   const terms=q.value.trim().split(/\s+/).filter(Boolean);
   const alts=terms.map(expand);
   const c=sel.value;
-  filtered=ROWS.filter((r,i)=>{
-    if(c && r[1]!==c) return false;
-    if(!alts.length) return true;
+  const scored=[];
+  ROWS.forEach((r,i)=>{
+    if(c && r[1]!==c) return;
     const hay=HAY[i];
-    return alts.every(as=>as.some(a=>rx(a).test(hay)));
+    let score=0;
+    for(const as of alts){
+      let best=-1;
+      for(let k=0;k<as.length;k++){ if(rx(as[k]).test(hay)){ best=k; break; } }
+      if(best<0) return;
+      score+=best;
+    }
+    scored.push([score,i]);
   });
+  scored.sort((a,b)=> a[0]-b[0] || ROWS[a[1]][0].localeCompare(ROWS[b[1]][0]));
+  filtered=scored.map(s=>ROWS[s[1]]);
   cnt.textContent='共 '+filtered.length+' 件'+(terms.length?'（關鍵字：'+q.value.trim()+'）':'');
   shown=0; list.innerHTML=''; more();
 }
