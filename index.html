@@ -18,7 +18,7 @@ main{padding:14px 20px 60px;max-width:1100px;margin:0 auto}
 .name{font-family:ui-monospace,Menlo,monospace;font-size:14px;flex:1;word-break:break-all}
 .cat{font-size:12px;color:var(--acc);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
 .thumbs{display:flex;gap:5px;flex:0 0 auto}
-.thumbs img{width:74px;height:74px;object-fit:contain;background:#eef1f5;border:1px solid var(--line);border-radius:8px}
+.thumbs img{width:86px;height:86px;object-fit:contain;background:#eef1f5;border:1px solid var(--line);border-radius:8px}
 button{font:inherit;font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer}
 button:hover{color:var(--acc);border-color:var(--acc)}
 a{color:var(--acc);font-size:12px;text-decoration:none}
@@ -89,8 +89,7 @@ function more(){
     const th=document.createElement('div'); th.className='thumbs';
     const ext=(EXC[r[0]]==='u')?'usda':'usd';
     const ext2=(ext==='usd')?'usda':'usd';
-    th.appendChild(mkImg(officialThumb(r[0],ext), r[0]+' 角度 A（官方）', 'img/'+r[0]+'_a.webp'));
-    th.appendChild(mkImg('img/'+r[0]+'_b.webp', r[0]+' 角度 B（本機 render）', null));
+    th.appendChild(mkImg(officialThumb(r[0],ext), r[0], 'img/'+r[0]+'_a.webp'));
     row.appendChild(th);
     row.insertAdjacentHTML('beforeend','<span class="cat">'+r[2]+'</span><span class="name">'+hl(r[0],terms)+'</span>'+
       '<button data-n="'+r[0]+'">複製名稱</button>'+
